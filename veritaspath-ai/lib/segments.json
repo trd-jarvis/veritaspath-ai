@@ -1,0 +1,42 @@
+[
+  {
+    "id": "skeptic",
+    "name": "The Burned Skeptic",
+    "sabotage_headline": "Why Your Last 3 Agencies Lied to You (And How to Fix It)",
+    "JTBD": "Stop bleeding cash on 'ghost leads' and see actual ROI in 30 days.",
+    "models": ["The Anti-Agency Audit", "Transparency Protocol", "ROI Guarantee"],
+    "cta_text": "Get the No-BS Audit"
+  },
+  {
+    "id": "invisible",
+    "name": "The Invisible Expert",
+    "sabotage_headline": "You're the Best in Town, So Why Does Nobody Know You?",
+    "JTBD": "Turn 5-star reputation into #1 rankings.",
+    "models": ["Authority Amplification System", "Reputation-to-Revenue", "Digital Twin"],
+    "cta_text": "Claim Your Authority"
+  },
+  {
+    "id": "hustler",
+    "name": "The Lead-Starved Hustler",
+    "sabotage_headline": "Stop Chase-Calling Leads Who Don't Remember Your Name",
+    "JTBD": "Wake up to qualified appointments, not cold leads.",
+    "models": ["The Inbound Demand Engine", "Lead Quality Filter", "Calendar Stuffer"],
+    "cta_text": "Fill Your Calendar"
+  },
+  {
+    "id": "diy",
+    "name": "The DIY Prisoner",
+    "sabotage_headline": "You Didn't Go to Law School to Debug WordPress",
+    "JTBD": "Get off the marketing treadmill and back to billable hours.",
+    "models": ["The Autopilot Growth Protocol", "Tech-Free Lead Gen", "Freedom Framework"],
+    "cta_text": "Fire Yourself from Marketing"
+  },
+  {
+    "id": "scaler",
+    "name": "The Plateaued Scaler",
+    "sabotage_headline": "Why You're Stuck at $50k/Month (It's Not Your Leads)",
+    "JTBD": "Break the revenue ceiling with automated client acquisition systems.",
+    "models": ["The Market Dominance Framework", "Scale-Up System", "Empire Builder"],
+    "cta_text": "Scale to $100k+"
+  }
+]
