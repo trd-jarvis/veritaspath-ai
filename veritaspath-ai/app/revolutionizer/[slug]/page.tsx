@@ -1,10 +1,6 @@
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 import fs from 'fs/promises';
 import path from 'path';
-
-// Enable Partial Prerendering (PPR) if configured in next.config.js
-export const experimental_ppr = true;
 
 interface Segment {
   id: string;
@@ -81,7 +77,11 @@ export async function generateStaticParams() {
   return params;
 }
 
-export default async function Page({ params }: { params: { slug: string } }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const data = await getSegmentData(slug);
 
