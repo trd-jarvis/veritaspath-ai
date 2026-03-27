@@ -20,7 +20,7 @@ const LOCAL_RULES: LocalRule[] = [
     label: "Immediate violence or threat language",
     severity: "critical",
     pattern:
-      /\b(kill|hurt|beat|attack|weapon|gun|knife|threat|violence|unsafe tonight)\b/i,
+      /\b(kill|hurt|beat|attack|weapon|gun|knife|threat|threaten(?:ed|ing)?|violence|unsafe tonight|scared to go home|afraid to go home|fear for my safety)\b/i,
   },
   {
     label: "Self-harm or crisis language",

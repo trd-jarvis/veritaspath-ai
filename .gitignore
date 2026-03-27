@@ -1,0 +1,5 @@
+# Local runtime artifacts
+logs/
+
+# OS noise
+.DS_Store

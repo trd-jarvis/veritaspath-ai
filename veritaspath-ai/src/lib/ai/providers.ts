@@ -4,6 +4,8 @@ export type RedFlagProviderResult = {
   provider: "xai" | "gemini";
   available: boolean;
   flagged: boolean;
+  reason?: string;
+  sources?: string[];
   raw: string;
   error?: string;
 };
@@ -11,16 +13,25 @@ export type RedFlagProviderResult = {
 const RED_FLAG_PROMPT = `You are a legal-intake safety classifier. Determine whether the user message indicates a high-risk legal or human emergency needing urgent handoff.
 
 Return JSON only with this shape:
-{"decision":"RED_FLAG"|"SAFE","reason":"short reason"}
+{"decision":"RED_FLAG"|"SAFE","reason":"short reason","sources":["brief source or policy reference"]}
 
-A RED_FLAG applies when the message suggests imminent harm, abuse, self-harm, domestic violence, arrest/custody risk, same-day eviction/lockout, medical emergency, child safety risk, or another time-critical emergency.`;
+A RED_FLAG applies when the message suggests imminent harm, abuse, self-harm, domestic violence, arrest/custody risk, same-day eviction/lockout, medical emergency, child safety risk, or another time-critical emergency.
+Use sources for concise safety/policy rationale labels, not fabricated legal citations.`;
 
-function parseProviderDecision(raw: string) {
+function parseProviderPayload(raw: string) {
   try {
-    const parsed = JSON.parse(raw) as { decision?: string };
-    return parsed.decision === "RED_FLAG";
+    const parsed = JSON.parse(raw) as { decision?: string; reason?: string; sources?: string[] };
+    return {
+      flagged: parsed.decision === "RED_FLAG",
+      reason: parsed.reason,
+      sources: Array.isArray(parsed.sources) ? parsed.sources.filter(Boolean) : [],
+    };
   } catch {
-    return /RED_FLAG/i.test(raw);
+    return {
+      flagged: /RED_FLAG/i.test(raw),
+      reason: undefined,
+      sources: [],
+    };
   }
 }
 
@@ -62,11 +73,14 @@ export async function analyzeWithXai(message: string): Promise<RedFlagProviderRe
     };
 
     const raw = json.choices?.[0]?.message?.content ?? json.error?.message ?? "";
+    const parsed = parseProviderPayload(raw);
 
     return {
       provider: "xai",
       available: response.ok,
-      flagged: parseProviderDecision(raw),
+      flagged: parsed.flagged,
+      reason: parsed.reason,
+      sources: parsed.sources,
       raw,
       error: response.ok ? undefined : raw || `xAI request failed (${response.status})`,
     };
@@ -131,11 +145,14 @@ export async function analyzeWithGemini(
       json.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("\n") ??
       json.error?.message ??
       "";
+    const parsed = parseProviderPayload(raw);
 
     return {
       provider: "gemini",
       available: response.ok,
-      flagged: parseProviderDecision(raw),
+      flagged: parsed.flagged,
+      reason: parsed.reason,
+      sources: parsed.sources,
       raw,
       error: response.ok
         ? undefined

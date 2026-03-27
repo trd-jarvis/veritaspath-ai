@@ -18,6 +18,9 @@ export type ProviderSignal = {
   provider: "xai" | "gemini";
   available: boolean;
   flagged: boolean;
+  reason?: string;
+  sources?: string[];
+  raw?: string;
   error?: string;
 };
 

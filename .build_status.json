@@ -1,8 +1,10 @@
 {
-  "date": "2026-03-25",
+  "date": "2026-03-27",
+  "timestamp": "2026-03-27T05:43:20Z",
   "repo": "veritaspath-ai",
+  "repo_url": "https://github.com/trd-jarvis/veritaspath-ai.git",
   "milestone": "Milestone 1",
-  "phase": "Core foundation completion (homepage shell + simulator + red-flag pipeline + compliance logging + env contract surfacing)",
+  "phase": "Provider reasoning surfacing + expanded emergency phrase detection + repo log ignore hygiene",
   "status": "success",
   "app_root": "veritaspath-ai",
   "verification": [
@@ -18,5 +20,10 @@
       "build_script": "next build --webpack",
       "notes": "Non-fatal Next.js workspace-root warning due multiple lockfiles outside app folder."
     }
-  ]
+  ],
+  "summary": {
+    "ui": "Simulator now surfaces provider reason/source/error details per provider.",
+    "detection": "Local red-flag heuristics now catch additional safety/fear phrasing including threatened me / scared to go home style narratives.",
+    "hygiene": "Root .gitignore now ignores runtime logs/OS noise so artifacts stay out of commits."
+  }
 }

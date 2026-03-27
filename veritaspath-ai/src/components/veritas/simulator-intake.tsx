@@ -306,15 +306,25 @@ export function SimulatorIntake() {
                 Provider mode
               </p>
               <p className="mt-2 text-sm text-slate-700">{result.providerMode}</p>
-              <p className="mt-2 text-xs text-slate-500">
-                {result.providerSignals.length > 0
-                  ? result.providerSignals
-                      .map((signal) =>
-                        `${signal.provider}: ${signal.flagged ? "RED_FLAG" : "SAFE"}${signal.available ? "" : " (unavailable)"}`,
-                      )
-                      .join(" | ")
-                  : "Provider analysis skipped due to short narrative."}
-              </p>
+              <div className="mt-2 space-y-2 text-xs text-slate-500">
+                {result.providerSignals.length > 0 ? (
+                  result.providerSignals.map((signal) => (
+                    <div key={signal.provider} className="rounded-xl border border-slate-200 bg-slate-50 p-2">
+                      <p className="font-semibold text-slate-700">
+                        {signal.provider}: {signal.flagged ? "RED_FLAG" : "SAFE"}
+                        {signal.available ? "" : " (unavailable)"}
+                      </p>
+                      {signal.reason ? <p className="mt-1">Reason: {signal.reason}</p> : null}
+                      {signal.sources && signal.sources.length > 0 ? (
+                        <p className="mt-1">Sources: {signal.sources.join("; ")}</p>
+                      ) : null}
+                      {signal.error ? <p className="mt-1">Error: {signal.error}</p> : null}
+                    </div>
+                  ))
+                ) : (
+                  <p>Provider analysis skipped due to short narrative.</p>
+                )}
+              </div>
             </div>
           </div>
 
